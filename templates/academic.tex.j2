@@ -1,0 +1,116 @@
+\#{ Academic CV (Gerosa-like, moderncv banking). Rendered by makecv.py }
+\documentclass[a4paper,11pt]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault,lf]{carlito}
+\BLOCK{ if lang == 'es' }\usepackage[spanish,es-noshorthands,es-nolists]{babel}\BLOCK{ else }\usepackage[english]{babel}\BLOCK{ endif }
+\usepackage[top=1.8cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em,label=$\circ$}
+\setlength{\hintscolumnwidth}{3cm}
+\definecolor{color1}{rgb}{0.0, 0.45, 0.81}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[r]{\textcolor{color2}{\small\thepage}}}
+\pagestyle{plain}
+\usepackage{tikz}
+\renewcommand*{\namefont}{\fontsize{20}{24}\selectfont\bfseries}
+\renewcommand*{\titlefont}{\fontsize{15}{24}\selectfont\mdseries}
+\newcommand{\cvphoto}{\begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}\clip ([xshift=-2.6cm,yshift=-2.25cm]current page.north east) circle (1.05cm);
+  \node at ([xshift=-2.6cm,yshift=-2.25cm]current page.north east) {\includegraphics[width=2.1cm]{photo.jpg}};\end{scope}
+  \draw[color1,line width=0.8pt] ([xshift=-2.6cm,yshift=-2.25cm]current page.north east) circle (1.05cm);
+\end{tikzpicture}}
+
+\name{Guillermo Wenceslao}{Zarate Segura}
+\title{}
+\extrainfo{\parbox{\textwidth}{\centering \large\color{color2}\BLOCK{ if short }\VAR{ L('Curriculum Vitae (short version)', 'Curriculum Vitae (versión resumida)') }\BLOCK{ else }\VAR{ L('Curriculum Vitae', 'Curriculum Vitae') }\BLOCK{ endif }\\[3pt]\normalsize \VAR{ d.person.email } $\;\bullet\;$ ORCID \href{https://orcid.org/\VAR{ d.person.orcid }}{\VAR{ d.person.orcid }} $\;\bullet\;$ \VAR{ d.person.location|t } $\;\bullet\;$ \VAR{ today }}}
+
+\begin{document}
+\cvphoto
+\makecvtitle
+\vspace{-0.8cm}
+\cvitem{}{\emph{\VAR{ d.about|t }}}
+
+\section{\VAR{ L('Academic and professional positions', 'Experiencia académica y profesional') }}
+\BLOCK{ for e in d.experience if e is kept }
+\cventry{\VAR{ e|years }}{\VAR{ e.role|t }}{\VAR{ e.org|t }}{\VAR{ e.place|t }}{}{%
+\BLOCK{ if not short and e.bullets }
+\begin{itemize}
+\BLOCK{ for b in e.bullets }  \item \VAR{ b|t }
+\BLOCK{ endfor }
+\end{itemize}
+\BLOCK{ endif }
+}
+\BLOCK{ endfor }
+
+\BLOCK{ set stays = d.stays|select('kept')|list }
+\BLOCK{ if stays }
+\section{\VAR{ L('Research stays', 'Estancias de investigación') }}
+\BLOCK{ for s in stays }
+\cventry{\VAR{ s|years }}{\VAR{ s.role|t }}{\VAR{ s.org|t }}{\VAR{ s.place|t }}{}{\BLOCK{ if not short }\VAR{ s.text|t }\BLOCK{ endif }}
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\section{\VAR{ L('Education', 'Formación académica') }}
+\BLOCK{ for e in d.education if e is kept }
+\cventry{\VAR{ e|years }}{\VAR{ e.degree|t }}{\VAR{ e.org|t }}{\VAR{ e.place|t }}{}{\BLOCK{ if e.details }\VAR{ e.details|t }\BLOCK{ endif }}
+\BLOCK{ endfor }
+
+\section{\VAR{ L('Research projects', 'Proyectos de investigación') }}
+\BLOCK{ for p in d.projects if p is kept }
+\cventry{\VAR{ p|years }}{\VAR{ p.role|t }}{\VAR{ p.funder|t }}{}{}{\textit{\VAR{ p.title|t }}.\newline \VAR{ p.details|t }}
+\BLOCK{ endfor }
+
+\section{\VAR{ L('Honours and awards', 'Distinciones y becas') }}
+\BLOCK{ for a in d.awards if a is kept }
+\cvitem{\VAR{ a.year }}{\textbf{\VAR{ a.title|t }}. \VAR{ a.text|t }}
+\BLOCK{ endfor }
+
+\section{\VAR{ L('Metrics', 'Indicadores') }}
+\BLOCK{ if m.have }
+\cvitem{}{\VAR{ m.n_journal } \VAR{ L('journal articles', 'artículos en revistas') }, \VAR{ m.n_conf } \VAR{ L('conference papers', 'trabajos en congresos') }.
+\VAR{ L('Citations', 'Citas') }: \textbf{\VAR{ m.citations }}; \VAR{ L('h-index', 'índice h') }: \textbf{\VAR{ m.h }}
+(OpenAlex, \VAR{ m.date }).\BLOCK{ if short } \VAR{ L('Full list in the full CV and at', 'Lista completa en el CV completo y en') } \href{https://orcid.org/\VAR{ d.person.orcid }}{ORCID}.\BLOCK{ endif }}
+\BLOCK{ else }
+\cvitem{}{\VAR{ m.n_journal } \VAR{ L('journal articles', 'artículos en revistas') }, \VAR{ m.n_conf } \VAR{ L('conference papers', 'trabajos en congresos') }.}
+\BLOCK{ endif }
+
+\section{\VAR{ L('Journal publications', 'Publicaciones en revistas') }}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=3pt]
+\BLOCK{ for p in pubs }
+  \item \VAR{ p.authors|own } (\VAR{ p.year }). ``\VAR{ p.title|tex }.'' \textit{\VAR{ p.journal|tex }}\BLOCK{ if p.volume }, \VAR{ p.volume }\BLOCK{ endif }. \href{https://doi.org/\VAR{ p.doi }}{doi:\VAR{ p.doi|tex }}\BLOCK{ if p.cites } \hfill\textcolor{color1}{\small [\VAR{ p.cites } \VAR{ L('cit.', 'cit.') }]}\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{enumerate}
+
+\BLOCK{ if not short }
+\section{\VAR{ L('Conference contributions', 'Ponencias en congresos') }}
+\begin{enumerate}[label={[C\arabic*]},leftmargin=2.2em,itemsep=3pt]
+\BLOCK{ for c in d.conferences if c is kept }
+  \item \VAR{ c.authors|own } (\VAR{ c.year }). ``\VAR{ c.title|tex }.'' \VAR{ c.venue|t }.\BLOCK{ if c.doi } \href{https://doi.org/\VAR{ c.doi }}{doi:\VAR{ c.doi|tex }}\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{enumerate}
+
+\section{\VAR{ L('Summer schools and certifications', 'Escuelas de verano y certificaciones') }}
+\BLOCK{ for s in d.schools if s is kept }
+\cvitem{\VAR{ s.year }}{\textbf{\VAR{ s.title|t }}, \VAR{ s.org|t }.}
+\BLOCK{ endfor }
+\BLOCK{ for c in d.certifications if c is kept }
+\cvitem{}{\textbf{\VAR{ c.title|t }}. \VAR{ c.details|t }}
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\section{\VAR{ L('Languages', 'Idiomas') }}
+\cvitem{}{\BLOCK{ for l in d.languages }\VAR{ l.lang|t } (\VAR{ l.level|t })\BLOCK{ if not loop.last } $\;\bullet\;$ \BLOCK{ endif }\BLOCK{ endfor }}
+
+\section{\VAR{ L('Skills', 'Habilidades') }}
+\BLOCK{ for s in d.skills }
+\cvitem{\VAR{ s.area|t }}{\VAR{ s['items']|t }}
+\BLOCK{ endfor }
+
+\BLOCK{ if not short }
+\section{\VAR{ L('Interests', 'Intereses') }}
+\cvitem{}{\VAR{ d.interests|t }}
+\BLOCK{ endif }
+
+\end{document}

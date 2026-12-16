@@ -1,0 +1,118 @@
+\#{ Europass-style CV (English only). Same data as the academic CV. }
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=1.2cm,bottom=1.6cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage{xcolor,tikz,enumitem,tabularx,array,fancyhdr,lastpage}
+\usepackage[hidelinks]{hyperref}
+\definecolor{epblue}{HTML}{3C8DC5}
+\definecolor{epband}{HTML}{EEF4FA}
+\definecolor{epgray}{HTML}{565656}
+\definecolor{eplink}{HTML}{1F6FB2}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\color{epgray}\scriptsize \thepage\ / \pageref{LastPage}}
+\setlist[itemize]{nosep,leftmargin=1.1em,label={\color{epblue}\tiny$\bullet$}}
+
+\newcommand{\epsection}[1]{\par\vspace{9pt}%
+  {\color{epblue}\large$\bullet$}\hspace{4pt}{\large\bfseries\MakeUppercase{#1}}\par\vspace{-3pt}%
+  {\color{epblue}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}}
+\newcommand{\epentry}[4]{% role/org, country, dates|place, body
+  \par\vspace{4pt}{\color{epgray}\bfseries\MakeUppercase{#1}}\hfill{\color{epgray}#2}\par
+  {\color{epgray}\footnotesize #3}\par\vspace{1pt}#4\par}
+\newcommand{\eplink}[2]{\href{#1}{\color{eplink}#2}}
+
+\begin{document}
+\thispagestyle{fancy}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[epband] (current page.north west) rectangle ([yshift=-6.2cm]current page.north east);
+  \begin{scope}
+    \clip ([xshift=3.0cm,yshift=-3.1cm]current page.north west) circle (1.55cm);
+    \node at ([xshift=3.0cm,yshift=-3.1cm]current page.north west)
+      {\includegraphics[width=3.1cm]{photo.jpg}};
+  \end{scope}
+  \draw[epblue,line width=1.2pt] ([xshift=3.0cm,yshift=-3.1cm]current page.north west) circle (1.55cm);
+\end{tikzpicture}
+\vspace*{0.35cm}
+\hspace*{3.6cm}\begin{minipage}[t]{\dimexpr\linewidth-3.6cm}
+  {\fontsize{22}{26}\selectfont\bfseries\color{epgray}\VAR{ d.person.name }}\par
+  \vspace{-2pt}{\color{epblue}\rule{\linewidth}{0.8pt}}\par\vspace{4pt}
+  \textbf{Nationality:} \VAR{ d.person.nationality|t } \quad$|$\quad \textbf{Location:} \VAR{ d.person.location|t }\par\vspace{3pt}
+  \textbf{Email address:} \eplink{mailto:\VAR{ d.person.email }}{\VAR{ d.person.email }}\par\vspace{3pt}
+  \textbf{ORCID:} \eplink{https://orcid.org/\VAR{ d.person.orcid }}{\VAR{ d.person.orcid }}\par
+\end{minipage}
+\vspace{1.9cm}
+
+\epsection{About me}
+\VAR{ d.about|t }
+
+\epsection{Work experience}
+\BLOCK{ for e in d.experience if e is kept }
+\epentry{\VAR{ e.role|t } -- \VAR{ e.org|t }}{\VAR{ (e.place|t).split(', ')[-1] }}{\VAR{ e|range } $|$ \VAR{ e.place|t }}{%
+\begin{itemize}
+\BLOCK{ for b in e.bullets }  \item \VAR{ b|t }
+\BLOCK{ endfor }
+\end{itemize}}
+\BLOCK{ endfor }
+
+\BLOCK{ set stays = d.stays|select('kept')|list }
+\BLOCK{ if stays }
+\epsection{Research stays}
+\BLOCK{ for s in stays }
+\epentry{\VAR{ s.role|t } -- \VAR{ s.org|t }}{\VAR{ (s.place|t).split(', ')[-1] }}{\VAR{ s|range } $|$ \VAR{ s.place|t }}{\VAR{ s.text|t }}
+\BLOCK{ endfor }
+\BLOCK{ endif }
+
+\epsection{Research projects}
+\BLOCK{ for p in d.projects if p is kept }
+\textbf{\MakeUppercase{\VAR{ p.role|t } -- \VAR{ p.funder|t }}}\par
+\textit{\VAR{ p.title|t }}\par
+{\footnotesize\color{epgray}\VAR{ p|range }}\par \VAR{ p.details|t }\par
+\BLOCK{ endfor }
+
+\epsection{Education and training}
+\BLOCK{ for e in d.education if e is kept }
+\epentry{\VAR{ e.degree|t }}{\VAR{ (e.place|t).split(', ')[-1] }}{\VAR{ e|range } $|$ \VAR{ e.org|t }, \VAR{ e.place|t }}{\BLOCK{ if e.details }\VAR{ e.details|t }\BLOCK{ endif }}
+\BLOCK{ endfor }
+
+\epsection{Publications}
+{\small Complete record: \eplink{https://orcid.org/\VAR{ d.person.orcid }}{ORCID \VAR{ d.person.orcid }}\BLOCK{ if m.have }\quad$|$\quad \VAR{ m.citations } citations, h-index \VAR{ m.h } (OpenAlex, \VAR{ m.date })\BLOCK{ endif }}\par
+\BLOCK{ for p in pubs }
+\vspace{4pt}\textbf{\VAR{ p.authors|tex } (\VAR{ p.year }).}\par
+``\VAR{ p.title|tex }.'' \textit{\VAR{ p.journal|tex }\BLOCK{ if p.volume }, \VAR{ p.volume }\BLOCK{ endif }}.\par
+\eplink{https://doi.org/\VAR{ p.doi }}{doi:\VAR{ p.doi|tex }}\par
+\BLOCK{ endfor }
+
+\epsection{Conferences and seminars}
+\BLOCK{ for c in d.conferences if c is kept }
+\vspace{4pt}\textbf{\VAR{ c.authors|tex } (\VAR{ c.year }).}\par
+``\VAR{ c.title|tex }.'' \VAR{ c.venue|t }.\par
+\BLOCK{ endfor }
+
+\epsection{Honours and awards}
+\BLOCK{ for a in d.awards if a is kept }
+\textbf{\MakeUppercase{\VAR{ a.title|t }}, \VAR{ a.year }}\par \VAR{ a.text|t }\par
+\BLOCK{ endfor }
+
+\epsection{Summer schools and certifications}
+\BLOCK{ for s in d.schools if s is kept }
+\textbf{\VAR{ s.title|t }}\par \VAR{ s.org|t }, \VAR{ s.year }\par\vspace{3pt}
+\BLOCK{ endfor }
+\BLOCK{ for c in d.certifications if c is kept }
+\textbf{\VAR{ c.title|t }}\par \VAR{ c.details|t }\par\vspace{3pt}
+\BLOCK{ endfor }
+
+\epsection{Language skills}
+\BLOCK{ for l in d.languages }\textbf{\VAR{ l.lang|t }:} \VAR{ l.level|t }\BLOCK{ if not loop.last } \quad$|$\quad \BLOCK{ endif }\BLOCK{ endfor }\par
+{\footnotesize\color{epgray}\textit{CEFR: A1 and A2 -- basic user; B1 and B2 -- independent user; C1 and C2 -- proficient user.}}
+
+\epsection{Digital and technical skills}
+\BLOCK{ for s in d.skills }
+\textbf{\VAR{ s.area|t }:} \VAR{ s['items']|t }\par
+\BLOCK{ endfor }
+
+\epsection{Additional information}
+\textbf{Interests:} \VAR{ d.interests|t }
+\end{document}

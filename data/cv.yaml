@@ -1,0 +1,323 @@
+# =====================================================================
+#  CV DATABASE  —  the only file you normally edit (plus assets/photo.jpg)
+# =====================================================================
+#  * Any text can be a plain string (same in both languages) or
+#      {en: "...", es: "..."}  for a bilingual entry.
+#  * short: false   -> the item appears ONLY in the full CV
+#                      (same idea as Gerosa's %mark_CVshort).
+#  * hidden: true   -> the item is kept here but not printed anywhere.
+#  * Dates: "YYYY-MM" or "YYYY"; end: present  for ongoing items.
+#  * Citation counts and metrics are NOT written here: makecv.py
+#    downloads them from OpenAlex (by DOI) at every build.
+# =====================================================================
+
+person:
+  name: Guillermo Wenceslao Zarate Segura
+  title: {en: Applied Physicist, es: Físico aplicado}
+  email: e15040@utp.edu.pe
+  orcid: 0000-0001-9763-1885
+  location: {en: "Lima, Peru", es: "Lima, Perú"}
+  nationality: {en: Peruvian, es: Peruana}
+  photo: assets/photo.jpg
+  # Own-name patterns that are set in bold inside author lists
+  bold_names: ["Zarate Segura, G. W.", "Zarate Segura, G.", "Zarate-Segura, G. W.",
+               "Zarate-Segura, G.", "Zarate, G."]
+
+about:
+  en: >-
+    Applied physicist with hands-on experience in vacuum-chamber experiments,
+    Langmuir probes, particle-in-cell simulations and gyrofluid modelling.
+    Contributed to the HORYU IV microsatellite project by combining numerical
+    simulations with ground experiments to evaluate probe charging and
+    ion-current collection. Research and teaching experience in electronic
+    engineering; supervisor of engineering bachelor's theses.
+  es: >-
+    Físico aplicado con experiencia práctica en experimentos en cámara de vacío,
+    sondas de Langmuir, simulaciones particle-in-cell y modelos girofluidos.
+    Participó en el proyecto del microsatélite HORYU IV combinando simulaciones
+    numéricas con experimentos en tierra para evaluar la carga de sondas y la
+    colección de corriente iónica. Experiencia en investigación y docencia en
+    ingeniería electrónica; asesor de tesis de pregrado en ingeniería.
+
+experience:
+  - role: {en: Researcher and Professor, es: Investigador y docente}
+    org: {en: Technological University of Peru (UTP), es: Universidad Tecnológica del Perú (UTP)}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2022-08
+    end: present
+    bullets:
+      - {en: "Supervise and guide engineering students in the preparation of bachelor's theses.",
+         es: "Asesoro y oriento a estudiantes de ingeniería en la elaboración de sus tesis de pregrado."}
+      - {en: "Collaborate with colleagues on research projects and scientific articles.",
+         es: "Colaboro con colegas en proyectos de investigación y artículos científicos."}
+  - role: {en: Assistant Researcher, es: Investigador asistente}
+    org: {en: University of Innsbruck, es: Universidad de Innsbruck}
+    place: {en: "Innsbruck, Austria", es: "Innsbruck, Austria"}
+    start: 2021-01
+    end: 2022-02
+    bullets:
+      - {en: "Used gyrofluid codes to simulate plasma turbulence with delta-f and full-f models and reduce computational workload.",
+         es: "Simulación de turbulencia en plasmas con códigos girofluidos (modelos delta-f y full-f), reduciendo el costo computacional."}
+      - {en: "Applied NVIDIA CUDA and parallel computing to simulations of impurities and blob dynamics in fusion plasmas.",
+         es: "Uso de NVIDIA CUDA y cómputo paralelo en simulaciones de impurezas y dinámica de blobs en plasmas de fusión."}
+      - {en: "Collaborated with external researchers on scientific articles.",
+         es: "Colaboración con investigadores externos en artículos científicos."}
+  - role: {en: Researcher and Professor, es: Investigador y docente}
+    org: {en: University of Sciences and Humanities (UCH), es: Universidad de Ciencias y Humanidades (UCH)}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2018-09
+    end: 2020-03
+    bullets:
+      - {en: "Supervised engineering students on bachelor's thesis projects.",
+         es: "Asesoría de tesis de pregrado de estudiantes de ingeniería."}
+      - {en: "Taught Physics I and II (mechanics and electromagnetism) to undergraduate students.",
+         es: "Docencia de Física I y II (mecánica y electromagnetismo) en pregrado."}
+  - role: {en: Graduate Research Project (HORYU IV), es: Proyecto de investigación de posgrado (HORYU IV)}
+    org: {en: Kyushu Institute of Technology, es: Instituto Tecnológico de Kyushu}
+    place: {en: "Kitakyushu, Japan", es: "Kitakyushu, Japón"}
+    start: 2015-10
+    end: 2017-09
+    bullets:
+      - {en: "Performed FORTRAN simulations to estimate ion collection by the HORYU IV microsatellite's double Langmuir probe.",
+         es: "Simulaciones en FORTRAN para estimar la colección iónica de la sonda de Langmuir doble del microsatélite HORYU IV."}
+      - {en: "Tested double and spherical Langmuir probes and compared experimental results with numerical simulations.",
+         es: "Pruebas de sondas de Langmuir doble y esférica y comparación de los resultados experimentales con simulaciones."}
+      - {en: "Built a 3U CubeSat mock-up and tested ion-current collection at high negative voltage inside a vacuum chamber.",
+         es: "Construcción de una maqueta de CubeSat 3U y medición de la corriente iónica a alto voltaje negativo en cámara de vacío."}
+  - role: {en: Junior Researcher, es: Investigador junior}
+    org: {en: Cayetano Heredia University (UPCH), es: Universidad Peruana Cayetano Heredia (UPCH)}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2015-04
+    end: 2015-09
+    short: false
+    bullets:
+      - {en: "Managed the development of a portable, low-cost microscope built with 3D-printed components.",
+         es: "Dirección del desarrollo de un microscopio portátil de bajo costo con piezas impresas en 3D."}
+      - {en: "Conducted comparison tests at a national hospital and a university between the 3D-printed and conventional microscopes.",
+         es: "Pruebas comparativas entre el microscopio impreso en 3D y uno convencional en un hospital nacional y una universidad."}
+      - {en: "Documented the results, image analysis and discussion in a thesis and a scientific article.",
+         es: "Documentación de resultados, análisis de imágenes y discusión en una tesis y un artículo científico."}
+  - role: {en: Physics Laboratory Assistant, es: Asistente de laboratorio de física}
+    org: {en: Technological University of Peru (UTP), es: Universidad Tecnológica del Perú (UTP)}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2014-08
+    end: 2015-03
+    short: false
+    bullets:
+      - {en: "Prepared undergraduate experiments on Newton's laws, acceleration and angular momentum.",
+         es: "Preparación de experimentos de pregrado sobre leyes de Newton, aceleración y momento angular."}
+      - {en: "Prepared tests and examinations for engineering students and reviewed laboratory reports.",
+         es: "Elaboración de evaluaciones para estudiantes de ingeniería y revisión de informes de laboratorio."}
+
+stays:
+  - role: {en: "Visiting researcher and seminar speaker", es: "Investigador visitante y expositor de seminario"}
+    org: {en: "Laboratory for Innovation in Plasmas (LIPs), University of Córdoba", es: "Laboratorio de Innovación en Plasmas (LIPs), Universidad de Córdoba"}
+    place: {en: "Córdoba, Spain", es: "Córdoba, España"}
+    start: 2026-02
+    end: 2026-03
+    text:
+      en: "Academic stay, 16 February – 3 March 2026. Delivered a seminar for the fourth-year elective course Plasma Physics; training in atomic and molecular emission spectroscopy of plasmas."
+      es: "Estancia académica del 16 de febrero al 3 de marzo de 2026. Seminario para el curso electivo de cuarto año Física de Plasmas; capacitación en espectroscopía de emisión atómica y molecular de plasmas."
+  # --- TO COMPLETE: dates and details of the Milano-Bicocca stay(s) ---
+  - role: {en: "Visiting researcher", es: "Investigador visitante"}
+    org: {en: "Department of Physics, University of Milano-Bicocca (group of Prof. E. Martines)", es: "Departamento de Física, Universidad de Milano-Bicocca (grupo del Prof. E. Martines)"}
+    place: {en: "Milan, Italy", es: "Milán, Italia"}
+    start: 2025
+    end: 2025
+    hidden: true
+    text:
+      en: "Glow-discharge breakdown experiments in argon."
+      es: "Experimentos de ruptura en descargas luminiscentes de argón."
+
+projects:
+  - role: {en: Principal Investigator, es: Investigador principal}
+    title:
+      en: "Optimising Total Electron Content (TEC) Prediction in the South American Ionosphere Using Machine Learning Techniques"
+      es: "Optimización de la predicción del contenido total de electrones (TEC) en la ionósfera sudamericana mediante técnicas de aprendizaje automático"
+    funder: {en: "UTP 2025 R&D Research Project Competition (winning project)", es: "Concurso de Proyectos de Investigación I+D UTP 2025 (proyecto ganador)"}
+    start: 2025-04
+    end: 2026-03
+    details:
+      en: "Project code P-2025-LIM-22; awarded budget S/ 15,900; one of 33 winning projects. Co-investigators: C. Sotomayor Beltrán and J. L. Briones Zúñiga."
+      es: "Código P-2025-LIM-22; presupuesto adjudicado S/ 15 900; uno de los 33 proyectos ganadores. Coinvestigadores: C. Sotomayor Beltrán y J. L. Briones Zúñiga."
+
+education:
+  - degree: {en: "M.Sc. in Space Plasma and Aerospace Engineering", es: "Maestría en Ciencias (Plasma espacial e Ingeniería aeroespacial)"}
+    org: {en: Kyushu Institute of Technology, es: Instituto Tecnológico de Kyushu}
+    place: {en: "Kitakyushu, Japan", es: "Kitakyushu, Japón"}
+    start: 2015-10
+    end: 2017-09
+    details:
+      en: "GPA 3.4/4. Coursework: plasma propulsion, aerospace systems engineering, vacuum-technology workshop. JASSO scholarship."
+      es: "Promedio 3.4/4. Cursos: propulsión por plasma, ingeniería de sistemas aeroespaciales, taller de tecnología de vacío. Beca JASSO."
+  - degree: {en: "Licentiate in Physics", es: "Licenciatura en Física"}
+    org: {en: National University of Engineering (UNI), es: Universidad Nacional de Ingeniería (UNI)}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2014
+    end: 2015
+    details:
+      en: "Thesis: Design and construction of an optical system using a 3D printer for the early detection of cervical cancer. Funded by Innovate Peru (125-FINCyT-IA-2013)."
+      es: "Tesis: Diseño y construcción de un sistema óptico con impresora 3D para la detección temprana del cáncer de cuello uterino. Financiada por Innóvate Perú (125-FINCyT-IA-2013)."
+  - degree: {en: "B.Sc. in Physics", es: "Bachiller en Ciencias con mención en Física"}
+    org: {en: National University of Engineering (UNI), es: Universidad Nacional de Ingeniería (UNI)}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2008
+    end: 2013
+  - degree: {en: "Diploma in University Teaching (Higher Education)", es: "Diplomado en Docencia Universitaria / Docencia en Educación Superior"}
+    org: {en: "Enrique Guzmán y Valle National University of Education, Graduate School", es: "Universidad Nacional de Educación Enrique Guzmán y Valle, Escuela de Posgrado Walter Peñaloza Ramella"}
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2016-05
+    end: 2017-05
+    short: false
+    details:
+      en: "1,200 pedagogical hours, 48 credits (Resolution No. 2590-2016-EPG-UNE, agreement with INACAP). Awarded 14 July 2017."
+      es: "1200 horas pedagógicas, 48 créditos (Resolución N.° 2590-2016-EPG-UNE, convenio con INACAP). Otorgado el 14 de julio de 2017."
+  - degree: {en: "Methodology Course for Teachers of English as a Foreign Language (TEFL)", es: "Curso de Metodología para Profesores de Inglés como Lengua Extranjera (TEFL)"}
+    org: ICPNA
+    place: {en: "Lima, Peru", es: "Lima, Perú"}
+    start: 2023-09
+    end: 2023-09
+    short: false
+    details:
+      en: "162 hours (folio 72725): theory, practice and micro-teaching."
+      es: "162 horas (folio 72725): teoría, práctica y micro-enseñanza."
+
+awards:
+  - title: {en: "JASSO Scholarship, Japan Student Services Organization", es: "Beca JASSO, Japan Student Services Organization"}
+    year: "2015–2017"
+    text: {en: "Scholarship for master's studies at Kyushu Institute of Technology.", es: "Beca para estudios de maestría en el Instituto Tecnológico de Kyushu."}
+
+schools:
+  - title: "3rd Computational Physics School for Fusion Research (CPS-FR)"
+    org: {en: "MIT Plasma Science and Fusion Center", es: "MIT Plasma Science and Fusion Center"}
+    year: 2022
+  - title: "14th Carolus Magnus Summer School on Plasma and Fusion Energy Physics"
+    org: {en: "Forschungszentrum Jülich, Germany (virtual)", es: "Forschungszentrum Jülich, Alemania (virtual)"}
+    year: 2021
+
+certifications:
+  - title: "Cambridge English Level 1 Certificate in ESOL International (Advanced), CEFR B2"
+    details: {en: "Overall score 173; examination 15 July 2023; credential ID C3845768.", es: "Puntaje global 173; examen del 15 de julio de 2023; credencial C3845768."}
+    short: false
+  - title: "TOEFL iBT"
+    details: {en: "English-language certification.", es: "Certificación de idioma inglés."}
+    short: false
+
+languages:
+  - {lang: {en: Spanish, es: Español}, level: {en: native, es: lengua materna}}
+  - {lang: {en: English, es: Inglés}, level: {en: "C1 (proficient)", es: "C1 (avanzado)"}}
+  - {lang: {en: Japanese, es: Japonés}, level: {en: "A1 (basic)", es: "A1 (básico)"}}
+  - {lang: {en: German, es: Alemán}, level: {en: "A1 (basic)", es: "A1 (básico)"}}
+
+skills:
+  - area: {en: Simulation, es: Simulación}
+    items: "Particle-in-cell, gyrofluid modelling, COMSOL Multiphysics"
+  - area: {en: Programming, es: Programación}
+    items: {en: "Python, FORTRAN, MATLAB, Mathematica, NVIDIA CUDA, parallel computing, Jupyter",
+            es: "Python, FORTRAN, MATLAB, Mathematica, NVIDIA CUDA, cómputo paralelo, Jupyter"}
+  - area: {en: Experimental, es: Experimental}
+    items: {en: "Vacuum chambers, Langmuir probes, emission spectroscopy",
+            es: "Cámaras de vacío, sondas de Langmuir, espectroscopía de emisión"}
+
+interests:
+  en: "Powerlifting, cooking, travel and plasma numerical simulations."
+  es: "Powerlifting, cocina, viajes y simulaciones numéricas de plasmas."
+
+# ---------------------------------------------------------------------
+#  PUBLICATIONS  (newest first). Add new papers at the top.
+#  status: submitted / in-prep can be used later; only "published" print now.
+# ---------------------------------------------------------------------
+publications:
+  - authors: "Khosravi, S., Ayan, H., Zarate Segura, G., Zampieri, L., Jankovsky, M., Riccardi, C. and Martines, E."
+    year: 2026
+    title: "Electrochemical Impedance Spectroscopy as a Tool for Diagnosing Reactive Species in Plasma-Treated Water"
+    journal: "Applied Sciences"
+    volume: "16(11), 5680"
+    doi: 10.3390/app16115680
+  - authors: "Solis Espino, C., Guerrero Vargas, F., Paiva-Peredo, E. and Zarate Segura, G. W."
+    year: 2024
+    title: "Internet of Things and Radio Frequency Identification Based Embedded System to Reduce Shopping Time in Supermarkets"
+    journal: "Bulletin of Electrical Engineering and Informatics"
+    volume: "13(4), 2687--2698"
+    doi: 10.11591/eei.v13i4.7343
+  - authors: "Huaman Castaneda, J., Tamara Perez, P. C., Paiva-Peredo, E. and Zarate-Segura, G."
+    year: 2024
+    title: "Design of a Prototype for Sending Fire Notifications in Homes Using Fuzzy Logic and Internet of Things"
+    journal: "International Journal of Electrical and Computer Engineering"
+    volume: "14(1), 248--257"
+    doi: 10.11591/ijece.v14i1.pp248-257
+  - authors: "Reiter, E., Wiesenberger, M., Held, M., Zarate-Segura, G. W. and Kendl, A."
+    year: 2023
+    title: "Non-trace Full-F Gyro-fluid Interchange Impurity Advection"
+    journal: "Journal of Plasma Physics"
+    doi: 10.1017/S0022377822001283
+  - authors: "Salguedo-Bohorquez, M. I., Zarate, G., Coronel, J., Comina, G., Gilman, R. H., Sheen, P., Oberhelman, R. and Zimic, M."
+    year: 2022
+    title: "Low-cost 3D-printed Inverted Microscope to Detect \\textit{Mycobacterium tuberculosis} in a MODS Culture"
+    journal: "Tuberculosis"
+    volume: "132, 102158"
+    doi: 10.1016/j.tube.2021.102158
+  - authors: "Sotomayor-Beltran, C. and Zarate Segura, G. W."
+    year: 2022
+    title: "Peruvian Scientific Production Affected by Predatory Journals"
+    journal: "International Information \\& Library Review"
+    volume: "54(1), 32--38"
+    doi: 10.1080/10572317.2020.1869902
+  - authors: "Quiroz-Olivares, A. E., Vargas-Cuentas, N. I., Zarate Segura, G. W. and Roman-Gonzalez, A."
+    year: 2019
+    title: "Low-cost and Portable Ground Station for the Reception of NOAA Satellite Images"
+    journal: "International Journal of Advanced Computer Science and Applications"
+    volume: "10(5)"
+    doi: 10.14569/IJACSA.2019.0100557
+  - authors: "Zarate Segura, G. W. and Sotomayor-Beltran, C."
+    year: 2018
+    title: "A Case Study for the IONEX CODE-Database Processing Tool Software: Ionospheric Anomalies before the Mw 8.2 Earthquake in Mexico on September 7, 2017"
+    journal: "International Journal of Advanced Computer Science and Applications"
+    volume: "9(11), 692--696"
+    doi: 10.14569/IJACSA.2018.091199
+  - authors: "Tejumola, T. R., Zarate Segura, G. W., Kim, S., Khan, A. R. and Cho, M."
+    year: 2018
+    title: "Validation of Double Langmuir Probe In-orbit Performance Onboard a Nano-satellite"
+    journal: "Acta Astronautica"
+    volume: "144, 388--396"
+    doi: 10.1016/j.actaastro.2018.01.016
+
+# ---------------------------------------------------------------------
+#  CONFERENCES (full CV only). type: talk | poster | proceedings
+# ---------------------------------------------------------------------
+conferences:
+  - authors: "Zarate Segura, G. W., Zampieri, L. and Martines, E."
+    year: 2025
+    title: "Optimization of Dielectric Barrier Discharge Reactors for Energy-Efficient Generation of NOx in Plasma-Activated Water Systems"
+    venue: {en: "Poster, Final Meeting of COST Action CA20114 PlasTHER, Barcelona, Spain, 17--20 June 2025",
+            es: "Póster, reunión final de la Acción COST CA20114 PlasTHER, Barcelona, España, 17--20 de junio de 2025"}
+  - authors: "Sotomayor-Beltran, C., Zarate Segura, G. W. and Roman-Gonzalez, A."
+    year: 2018
+    title: "Why should Python be a compulsory introductory programming course in Lima, Peru, universities?"
+    venue: "IEEE International Conference on Automation / XXIII Congress of the Chilean Association of Automatic Control (ICA-ACCA), Chile"
+    doi: 10.1109/ICA-ACCA.2018.8609808
+  - authors: "Zarate Segura, G. W. and Roman-Gonzalez, A."
+    year: 2018
+    title: "Drag-Quick Program Tool for Calculations of the Air Drag Force on a 1U-CubeSat"
+    venue: "IEEE International Conference on Automation / XXIII Congress of the Chilean Association of Automatic Control (ICA-ACCA), Chile"
+    doi: 10.1109/ICA-ACCA.2018.8609792
+  - authors: "Sotomayor-Beltran, C., Zarate Segura, G. W. and Tarazona, D."
+    year: 2018
+    title: "Anemia During Pregnancy in Peru in 2017: A Geographic Information System Study"
+    venue: "IEEE 38th Central America and Panama Convention (CONCAPAN XXXVIII), San Salvador"
+    doi: 10.1109/CONCAPAN.2018.8596336
+  - authors: "Zarate Segura, G. W."
+    year: 2018
+    title: "Simulation of the Ion Current in a Computational Environment Using the PIC Method"
+    venue: "IEEE 38th Central America and Panama Convention (CONCAPAN XXXVIII), San Salvador"
+    doi: 10.1109/CONCAPAN.2018.8596384
+  - authors: "Zarate Segura, G. W. and Sotomayor-Beltran, C."
+    year: 2018
+    title: "Processing Tool for Generating Global Ionosphere Maps (GIM)"
+    venue: "Argentine Congress of Computer Science and Research Developments (CACIDI), Argentina"
+    doi: 10.1109/CACIDI.2018.8584358
+  - authors: "Sotomayor-Beltran, C. and Zarate Segura, G. W."
+    year: 2018
+    title: "A Spatial Assessment of Anemia among Peruvian Children Aged 6 Months to 5 Years between 2016 and 2017"
+    venue: "Argentine Congress of Computer Science and Research Developments (CACIDI), Argentina"
+    doi: 10.1109/CACIDI.2018.8584359

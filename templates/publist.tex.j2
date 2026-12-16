@@ -1,0 +1,29 @@
+\#{ Standalone publication list (English) }
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault,lf]{carlito}
+\usepackage[top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{xcolor,enumitem}
+\usepackage[hidelinks]{hyperref}
+\definecolor{color1}{rgb}{0.0, 0.45, 0.81}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\LARGE\bfseries \VAR{ d.person.name }}\\[2pt]
+{\large\color{color1} Publication list} \hfill {\small \VAR{ today }}\\[2pt]
+{\small ORCID \href{https://orcid.org/\VAR{ d.person.orcid }}{\VAR{ d.person.orcid }}\BLOCK{ if m.have } \quad$\bullet$\quad \VAR{ m.citations } citations, h-index \VAR{ m.h } (OpenAlex, \VAR{ m.date })\BLOCK{ endif }}
+
+\section*{\color{color1}Journal articles}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=4pt]
+\BLOCK{ for p in pubs }
+  \item \VAR{ p.authors|own } (\VAR{ p.year }). ``\VAR{ p.title|tex }.'' \textit{\VAR{ p.journal|tex }}\BLOCK{ if p.volume }, \VAR{ p.volume }\BLOCK{ endif }. \href{https://doi.org/\VAR{ p.doi }}{doi:\VAR{ p.doi|tex }}\BLOCK{ if p.cites } \hfill\textcolor{color1}{\small [\VAR{ p.cites } cit.]}\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{enumerate}
+
+\section*{\color{color1}Conference contributions}
+\begin{enumerate}[label={[C\arabic*]},leftmargin=2.2em,itemsep=4pt]
+\BLOCK{ for c in d.conferences if c is kept }
+  \item \VAR{ c.authors|own } (\VAR{ c.year }). ``\VAR{ c.title|tex }.'' \VAR{ c.venue|t }.\BLOCK{ if c.doi } \href{https://doi.org/\VAR{ c.doi }}{doi:\VAR{ c.doi|tex }}\BLOCK{ endif }
+\BLOCK{ endfor }
+\end{enumerate}
+\end{document}

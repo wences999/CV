@@ -1,0 +1,13 @@
+# Everything machine-generated stays out of git (PDFs live in Releases)
+build/
+.venv/
+__pycache__/
+*.pdf
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+.DS_Store
+# Private data (passport, birth date, phone, address) never goes here
+private*.yaml

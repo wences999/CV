@@ -1,0 +1,81 @@
+name: Build CV
+
+on:
+  workflow_dispatch:            # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - templates/**
+      - assets/**
+      - makecv.py
+      - .github/workflows/cv.yml
+  schedule:
+    - cron: "17 6 * * 1"        # every Monday 06:17 UTC: refresh citations
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest     # full TeX Live, nothing to install
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq python3-yaml python3-jinja2 curl > /dev/null
+
+      - name: Build all CVs
+        run: |
+          python3 makecv.py
+          cat build/report.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Anything new since the last release?
+        id: changed
+        run: |
+          new=$(cat build/content.sha256)
+          old=$(curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/content.sha256" || echo none)
+          echo "new=$new old=$old"
+          if [ "$new" = "$old" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "No change in data or citations: no new release." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "tag=cv-$(date -u +%Y-%m-%d-%H%M)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish release (permanent URLs)
+        if: steps.changed.outputs.publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.changed.outputs.tag }}
+          name: CV ${{ steps.changed.outputs.tag }}
+          make_latest: true
+          body_path: build/report.txt
+          files: |
+            build/GZarate_*.pdf
+            build/cv_en.json
+            build/cv_es.json
+            build/publications.bib
+            build/content.sha256
+
+      - name: Keep only the 5 newest releases
+        if: steps.changed.outputs.publish == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const rel = await github.paginate(github.rest.repos.listReleases, {owner, repo});
+            rel.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            for (const r of rel.slice(5)) {
+              await github.rest.repos.deleteRelease({owner, repo, release_id: r.id});
+              await github.rest.git.deleteRef({owner, repo, ref: `tags/${r.tag_name}`}).catch(() => {});
+              core.info(`deleted ${r.tag_name}`);
+            }
